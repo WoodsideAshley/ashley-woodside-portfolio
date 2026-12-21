@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashley Woodside — IT Support, Project Operations & Account Leadership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            canvas: 'var(--bg-canvas)',
+            surface: 'var(--bg-surface)',
+            subtle: 'var(--bg-subtle)',
+            ink: 'var(--text-ink)',
+            muted: 'var(--text-muted)',
+            line: 'var(--border-line)',
+            accent: 'var(--color-accent)',
+            accentSoft: 'var(--color-accent-soft)',
+            brass: 'var(--color-brass)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EFEA;
+      --text-ink: #141918;
+      --text-muted: #525B59;
+      --border-line: #E2E0D9;
+      --color-accent: #124E42;
+      --color-accent-soft: #E6F0ED;
+      --color-brass: #9A7234;
+    }
+
+    html.dark {
+      --bg-canvas: #0D1211;
+      --bg-surface: #141B19;
+      --bg-subtle: #1A2320;
+      --text-ink: #F2F1EC;
+      --text-muted: #98A4A0;
+      --border-line: #25302D;
+      --color-accent: #4FB59E;
+      --color-accent-soft: #172E29;
+      --color-brass: #D4AF6A;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Architectural subtle grid backdrop in hero */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(20, 25, 24, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 25, 24, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    html.dark .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(242, 241, 236, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 241, 236, 0.04) 1px, transparent 1px);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lens transition pulse */
+    .lens-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .lens-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -12px rgba(18, 78, 66, 0.14);
+    }
+    html.dark .lens-card:hover {
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Accordion smooth collapse */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .accordion-body.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Focus-dim styling for non-emphasized lens items */
+    .dimmed-item {
+      opacity: 0.58;
+    }
+    .dimmed-item:hover {
+      opacity: 1;
+    }
+
+    /* Custom scrollbar subtle */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 999px; }
+
+    /* Print / Download Resume Summary stylesheet */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10pt !important;
+      }
+      header, .no-print, #toast, #contactModal, #caseStudyModal, #mobileMenu {
+        display: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .accordion-body {
+        grid-template-rows: 1fr !important;
+      }
+      .dimmed-item {
+        opacity: 1 !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        break-inside: avoid;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      .hero-grid {
+        background-image: none !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+    .print-only-header {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accentSoft selection:text-accent">
+
+  <!-- Print-Only Executive Brief Header -->
+  <div class="print-only-header border-b-2 border-ink pb-4 mb-4 px-8 pt-6">
+    <div class="flex justify-between items-baseline">
+      <h1 class="font-serif text-3xl tracking-tight">Ashley Woodside</h1>
+      <p class="font-mono text-xs text-muted">West Bloomfield, MI &nbsp;|&nbsp; 248-202-3028 &nbsp;|&nbsp; ashleywoodside@outlook.com</p>
+    </div>
+    <p id="printLensSubtitle" class="text-xs uppercase tracking-widest mt-1 text-accent font-semibold">IT Support · Project Operations · Account Leadership</p>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-canvas/85 border-b border-line transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-accent text-white dark:text-canvas font-serif text-lg flex items-center justify-center shadow-sm">A</span>
+        <div class="leading-tight">
+          <span class="font-semibold text-sm tracking-tight block">Ashley Woodside</span>
+          <span id="navLensBadge" class="font-mono text-[10px] uppercase tracking-wider text-muted block">All Experience</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#impact" class="hover:text-ink transition-colors">Impact</a>
+        <a href="#experience" class="hover:text-ink transition-colors">Experience</a>
+        <a href="#cases" class="hover:text-ink transition-colors">Case Studies</a>
+        <a href="#skills" class="hover:text-ink transition-colors">Capabilities</a>
+        <a href="#credentials" class="hover:text-ink transition-colors">Credentials</a>
+      </nav>
+
+      <!-- Action Utilities -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle light or dark mode"
+          class="p-2 rounded-lg border border-line bg-surface hover:bg-subtle text-muted hover:text-ink transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="printBtn" type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span>Resume Brief</span>
+        </button>
+        <button id="contactBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent text-white dark:text-canvas hover:opacity-90 text-xs font-semibold transition-opacity shadow-sm">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>Contact</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu"
+          class="md:hidden p-2 rounded-lg border border-line bg-surface text-ink">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-surface px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#impact" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Impact Metrics</a>
+      <a href="#experience" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Career Timeline</a>
+      <a href="#cases" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Case Studies</a>
+      <a href="#skills" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Capabilities & Skills</a>
+      <a href="#credentials" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Education & Licenses</a>
+      <button id="mobilePrintBtn" type="button" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-line bg-subtle text-xs font-medium">
+        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+        Print / Save Resume Summary
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="relative hero-grid border-b border-line overflow-hidden">
+      <!-- Subtle decorative radial glow -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-accent/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-16 w-80 h-80 rounded-full bg-brass/10 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 md:pt-20 md:pb-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-line text-xs font-mono text-muted mb-6 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+              <span>West Bloomfield, MI &nbsp;·&nbsp; Open to On-Site, Hybrid & Remote</span>
+            </div>
+
+            <h1 id="heroHeadline" class="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.06] tracking-tight text-ink mb-5">
+              Operational precision meets <span class="italic text-accent">technical execution</span> and client leadership.
+            </h1>
+
+            <p id="heroSummary" class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
+              Project Management certified IT Technician and Operations Specialist combining Tier 1/2 technical troubleshooting, enterprise CRM workflows, and strict regulatory compliance to deliver 98%+ user satisfaction and measurable growth.
+            </p>
+
+            <!-- Quick Recruiter Contact Bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-9 no-print">
+              <button id="copyEmailHeroBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink text-canvas hover:opacity-90 text-sm font-medium transition-opacity shadow-sm">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>ashleywoodside@outlook.com</span>
+              </button>
+              <a href="tel:2482023028"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-accent/50 text-sm font-mono text-ink transition-colors">
+                <i data-lucide="phone" class="w-4 h-4 text-accent"></i>
+                <span>248-202-3028</span>
+              </a>
+              <button id="heroPrintBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-accent/50 text-sm font-medium text-ink transition-colors">
+                <i data-lucide="download" class="w-4 h-4 text-brass"></i>
+                <span>Print Brief</span>
+              </button>
+            </div>
+
+            <!-- Interactive Hiring Manager Lens Switcher -->
+            <div class="no-print">
+              <div class="flex items-center gap-2 mb-2.5">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-accent"></i>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-muted font-medium">Tailor View by Target Track</span>
+              </div>
+              <div id="lensSwitcher" class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-surface border border-line shadow-sm" role="tablist" aria-label="Portfolio role lens">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Executive Snapshot Card -->
+          <aside class="lg:col-span-4">
+            <div class="rounded-2xl bg-surface border border-line p-6 shadow-sm">
+              <div class="flex items-center justify-between border-b border-line pb-4 mb-4">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Profile Snapshot</p>
+                  <h2 class="font-serif text-2xl mt-0.5">Ashley Woodside</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-accentSoft text-accent font-mono text-[10px] font-semibold uppercase tracking-wide">
+                  Active
+                </span>
+              </div>
+
+              <dl class="space-y-3.5 text-sm">
+                <div class="flex items-start justify-between gap-3">
+                  <dt class="text-muted shrink-0">Current Role</dt>
+                  <dd class="font-medium text-right">IT Technician (Contractor), Jormic IT</dd>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                  <dt class="text-muted shrink-0">Education</dt>
+                  <dd class="font-medium text-right">Bachelor's Degree, University of Michigan</dd>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                  <dt class="text-muted shrink-0">Certificates</dt>
+                  <dd class="font-medium text-right">Google Project Management · Cisco</dd>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                  <dt class="text-muted shrink-0">Licenses</dt>
+                  <dd class="font-medium text-right">P&amp;C, Life &amp; Health, Annuities</dd>
+                </div>
+                <div class="flex items-start justify-between gap-3 pt-3 border-t border-line">
+                  <dt class="text-muted shrink-0">Core Track</dt>
+                  <dd id="snapshotFocus" class="font-mono text-xs text-accent font-semibold text-right">Cross-Functional Ops &amp; IT</dd>
+                </div>
+              </dl>
+
+              <div class="mt-5 pt-4 border-t border-line flex items-center justify-between text-xs text-muted">
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent"></i>
+                  Zero audit deficiencies
+                </span>
+                <span class="font-mono">2014–2026</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRICS DASHBOARD -->
+    <section id="impact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent font-medium mb-2">Verified Outcomes</p>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Measurable Impact Across Every Role</h2>
+        </div>
+        <p id="impactCaption" class="text-sm text-muted max-w-md">
+          Metrics dynamically prioritized for your selected hiring lens, drawn directly from documented performance records.
+        </p>
+      </div>
+
+      <!-- KPI Grid -->
+      <div id="metricsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Interactive Chart Card -->
+      <div class="rounded-2xl bg-surface border border-line p-6 shadow-sm print-break-avoid">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="font-semibold text-base text-ink">Impact Comparison Snapshot</h3>
+            <p class="text-xs text-muted">Percentage outcomes verified across IT support, operations automation, compliance, and client growth.</p>
+          </div>
+          <div class="inline-flex gap-1.5 p-1 rounded-xl bg-subtle border border-line text-xs no-print" id="chartModeButtons">
+            <button type="button" data-chart="lens" class="chart-mode-btn px-3 py-1.5 rounded-lg font-medium bg-surface text-ink shadow-sm">By Active Lens</button>
+            <button type="button" data-chart="all" class="chart-mode-btn px-3 py-1.5 rounded-lg font-medium text-muted hover:text-ink">All Metrics</button>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="impactChart" aria-label="Ashley Woodside verified career metrics bar chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CAREER TIMELINE -->
+    <section id="experience" class="border-t border-line bg-subtle/40 py-16 md:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent font-medium mb-2">Career Progression · 2014–Present</p>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Professional Experience</h2>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button id="expandAllBtn" type="button"
+              class="px-3.5 py-2 rounded-lg border border-line bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors">
+              Expand All
+            </button>
+            <button id="collapseAllBtn" type="button"
+              class="px-3.5 py-2 rounded-lg border border-line bg-surface hover:bg-subtle text-xs font-medium text-muted hover:text-ink transition-colors">
+              Collapse All
+            </button>
+          </div>
+        </div>
+
+        <div id="timelineContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED CASE STUDIES & PM CAPSTONE -->
+    <section id="cases" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent font-medium mb-2">Operational Wins &amp; Artifacts</p>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Selected Case Studies</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Explore structured breakdowns of real workplace turnarounds and applied project management artifacts from Ashley's Drive portfolio.
+        </p>
+      </div>
+
+      <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SKILLS & CAPABILITIES MATRIX -->
+    <section id="skills" class="border-t border-line bg-subtle/40 py-16 md:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent font-medium mb-2">Technical &amp; Operational Toolkit</p>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Capabilities Matrix</h2>
+        </div>
+
+        <div id="skillsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION, CERTIFICATIONS & LICENSES -->
+    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 reveal">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent font-medium mb-2">Foundation &amp; Governance</p>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Education, Certifications &amp; Licenses</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-surface border border-line p-6 lens-card print-break-avoid">
+          <div class="w-10 h-10 rounded-xl bg-accentSoft text-accent flex items-center justify-center mb-4">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Academic Degree</p>
+          <h3 class="font-semibold text-base text-ink mb-1">Bachelor's Degree</h3>
+          <p class="text-sm text-muted">University of Michigan</p>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-line p-6 lens-card print-break-avoid">
+          <div class="w-10 h-10 rounded-xl bg-accentSoft text-accent flex items-center justify-center mb-4">
+            <i data-lucide="kanban" class="w-5 h-5"></i>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Project Leadership</p>
+          <h3 class="font-semibold text-base text-ink mb-1">Project Management Professional Certificate</h3>
+          <p class="text-sm text-muted">Google / Coursera · Agile, Planning, Risk &amp; Scheduling</p>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-line p-6 lens-card print-break-avoid">
+          <div class="w-10 h-10 rounded-xl bg-accentSoft text-accent flex items-center justify-center mb-4">
+            <i data-lucide="network" class="w-5 h-5"></i>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Technical Foundation</p>
+          <h3 class="font-semibold text-base text-ink mb-1">Cisco</h3>
+          <p class="text-sm text-muted">Networking &amp; IT fundamentals credential listed on current technical resume</p>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-line p-6 lens-card print-break-avoid">
+          <div class="w-10 h-10 rounded-xl bg-brass/15 text-brass flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Active State Licenses</p>
+          <h3 class="font-semibold text-base text-ink mb-1">Insurance Licenses</h3>
+          <p class="text-sm text-muted">Property &amp; Casualty · Life &amp; Health · Annuities</p>
+        </div>
+      </div>
+
+      <!-- Subtle Career Identity Callout -->
+      <div class="mt-8 rounded-2xl bg-surface border border-line p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 print-break-avoid">
+        <div class="max-w-2xl">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-brass font-semibold mb-2">Working Philosophy</p>
+          <p class="font-serif text-2xl sm:text-[26px] leading-snug text-ink">
+            "Combining the disciplined accuracy of pharmacy and IT operations with structured project management and client-focused account leadership."
+          </p>
+        </div>
+        <button id="footerContactBtn" type="button"
+          class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent text-white dark:text-canvas hover:opacity-90 text-sm font-semibold transition-opacity shadow-sm no-print">
+          <span>Start a Conversation</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-line bg-surface py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div>
+        <span class="font-semibold text-ink">Ashley Woodside</span> &nbsp;·&nbsp; West Bloomfield, MI
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="copyEmailFooterBtn" type="button" class="hover:text-ink transition-colors font-mono">ashleywoodside@outlook.com</button>
+        <span aria-hidden="true">|</span>
+        <a href="tel:2482023028" class="hover:text-ink transition-colors font-mono">248-202-3028</a>
+        <span aria-hidden="true">|</span>
+        <span>Portfolio tailored for hiring review</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-surface border border-line rounded-2xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-5 border-b border-line flex items-start justify-between gap-4">
+        <div>
+          <p id="modalCategory" class="font-mono text-[11px] uppercase tracking-widest text-accent font-semibold mb-1"></p>
+          <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl text-ink leading-tight"></h3>
+        </div>
+        <button id="closeCaseModal" type="button" aria-label="Close case study modal"
+          class="p-2 rounded-lg border border-line hover:bg-subtle text-muted hover:text-ink transition-colors shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-6 text-sm leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-4 border-t border-line bg-subtle/40 flex justify-end">
+        <button id="closeCaseModalFooter" type="button"
+          class="px-4 py-2 rounded-lg bg-ink text-canvas text-xs font-semibold hover:opacity-90 transition-opacity">
+          Close Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="bg-surface border border-line rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-6 py-5 border-b border-line flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent font-semibold mb-1">Direct Outreach</p>
+          <h3 id="contactModalTitle" class="font-serif text-2xl sm:text-3xl text-ink">Get in Touch with Ashley</h3>
+        </div>
+        <button id="closeContactModal" type="button" aria-label="Close contact dialog"
+          class="p-2 rounded-lg border border-line hover:bg-subtle text-muted hover:text-ink transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="contactForm" class="p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="senderName" class="block text-xs font-medium text-muted mb-1">Your Name *</label>
+            <input id="senderName" type="text" required placeholder="Hiring Manager / Recruiter"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="senderCompany" class="block text-xs font-medium text-muted mb-1">Company / Team</label>
+            <input id="senderCompany" type="text" placeholder="Organization name"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div>
+          <label for="inquiryTrack" class="block text-xs font-medium text-muted mb-1">Role Focus</label>
+          <select id="inquiryTrack"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-sm text-ink focus:outline-none focus:border-accent">
+            <option value="IT Support & Technical">IT Support &amp; Technical</option>
+            <option value="Project & Operations">Project &amp; Operations</option>
+            <option value="Account Management">Account Management</option>
+            <option value="General Opportunity">General Opportunity</option>
+          </select>
+        </div>
+        <div>
+          <label for="senderMessage" class="block text-xs font-medium text-muted mb-1">Message *</label>
+          <textarea id="senderMessage" rows="4" required placeholder="Share role details, interview availability, or questions..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-sm text-ink focus:outline-none focus:border-accent resize-none"></textarea>
+        </div>
+
+        <div id="contactFormFeedback" class="hidden rounded-xl p-3.5 bg-accentSoft text-accent text-xs font-medium"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button id="modalCopyEmailBtn" type="button" class="text-xs font-mono text-muted hover:text-ink underline underline-offset-4">
+            Copy ashleywoodside@outlook.com
+          </button>
+          <button type="submit"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white dark:text-canvas text-xs font-semibold hover:opacity-90 transition-opacity">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Prepare &amp; Copy Draft</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-muted">
+          This preview prepares your outreach note and copies it directly to your clipboard so you can paste it into your email client — no external message is sent automatically.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-3 rounded-xl bg-ink text-canvas text-xs font-medium shadow-xl flex items-center gap-2.5">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-accent"></i>
+      <span id="toastText">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED DATA MODEL (verified strictly from Ashley Woodside's Drive docs)
+    // =========================================================================
+    const LENSES = {
+      all: {
+        id: 'all',
+        label: 'All Experience',
+        badge: 'All Experience',
+        snapshot: 'IT · Operations · Accounts',
+        headline: 'Operational precision meets <span class="italic text-accent">technical execution</span> and client leadership.',
+        summary: 'Project Management certified IT Technician and Operations Specialist combining Tier 1/2 technical troubleshooting, enterprise CRM workflows, and strict regulatory compliance to deliver 98%+ user satisfaction and measurable growth.',
+        caption: 'Full career highlight metrics spanning IT support, workflow automation, compliance accuracy, and client portfolio growth.'
+      },
+      it: {
+        id: 'it',
+        label: 'IT Support & Technical',
+        badge: 'IT Support Lens',
+        snapshot: 'Tier 1/2 Support & Systems',
+        headline: 'Hands-on <span class="italic text-accent">IT support</span> built on structured diagnostics and calm communication.',
+        summary: 'Currently supporting business clients at Jormic IT across Windows 10/11, Microsoft 365, workstation imaging, TCP/IP/DNS/DHCP networking, VPN, and service desk queues — backed by 98%+ satisfaction and 99%+ documentation accuracy.',
+        caption: 'Highlighting end-user satisfaction, technical log accuracy, workflow automation, and high-volume ticket resolution.'
+      },
+      ops: {
+        id: 'ops',
+        label: 'Project & Operations',
+        badge: 'Project & Ops Lens',
+        snapshot: 'PM & Workflow Optimization',
+        headline: 'Turning complex operations into <span class="italic text-accent">repeatable, zero-defect</span> systems.',
+        summary: 'Google Project Management certified coordinator experienced in Agile/Waterfall planning, RACI matrices, WBS & Gantt scheduling, automated SKU/inventory tracking, and strict healthcare and insurance SOP compliance.',
+        caption: 'Focused on operational bottleneck reduction, throughput gains, GMV growth, and zero-deficiency audit compliance.'
+      },
+      account: {
+        id: 'account',
+        label: 'Account Management',
+        badge: 'Account Mgmt Lens',
+        snapshot: 'Client Growth & Retention',
+        headline: 'Data-driven <span class="italic text-accent">account leadership</span> delivering retention and revenue expansion.',
+        summary: 'Licensed insurance and client portfolio leader with a track record of 150% revenue expansion, 75% retention growth, and 65%+ multi-line bundling using Salesforce and eAgent CRM pipelines.',
+        caption: 'Emphasizing revenue expansion, client retention lift, multi-line bundling ratios, and satisfaction ratings.'
+      }
+    };
+
+    const METRICS = [
+      { id: 'sat', value: '98%+', numeric: 98, label: 'Client & User Satisfaction', detail: 'Multi-channel support queues', source: 'Cross-Career', tags: ['all', 'it', 'account', 'ops'] },
+      { id: 'acc', value: '99%+', numeric: 99, label: 'Compliance & Log Accuracy', detail: 'Zero audit deficiencies', source: 'CVS / State Farm / IT', tags: ['all', 'it', 'ops'] },
+      { id: 'bot', value: '50%', numeric: 50, label: 'Bottleneck Reduction', detail: 'Automated tracking workflows', source: 'P. Todd Inc', tags: ['all', 'ops', 'it'] },
+      { id: 'thr', value: '35%', numeric: 35, label: 'Throughput Boost', detail: 'SKU standardization engine', source: 'P. Todd Inc', tags: ['all', 'ops'] },
+      { id: 'rev', value: '150%', numeric: 150, label: 'Portfolio Revenue Growth', detail: 'Multi-line risk management', source: 'State Farm', tags: ['all', 'account'] },
+      { id: 'ret', value: '75%', numeric: 75, label: 'Client Retention Growth', detail: 'Proactive account reviews', source: 'State Farm', tags: ['all', 'account', 'ops'] },
+      { id: 'bnd', value: '65%+', numeric: 65, label: 'Multi-Line Bundling Ratio', detail: 'Salesforce & eAgent pipelines', source: 'Allstate', tags: ['all', 'account'] },
+      { id: 'gmv', value: '22%', numeric: 22, label: 'GMV Growth', detail: 'Vendor & listing coordination', source: 'P. Todd Inc', tags: ['all', 'ops'] },
+      { id: 'rx', value: '25%', numeric: 25, label: 'Fewer Fulfillment Delays', detail: 'Proactive stock auditing', source: 'CVS Pharmacy', tags: ['ops', 'it'] },
+      { id: 'fpa', value: '95%+', numeric: 95, label: 'First-Pass Approval Rate', detail: 'Policy records & claims', source: 'State Farm', tags: ['ops', 'account'] },
+      { id: 'inq', value: '30+', numeric: 30, label: 'Daily Inquiries Resolved', detail: 'Peak-hour triage accuracy', source: 'CVS Pharmacy', tags: ['it'] }
+    ];
+
+    const EXPERIENCE = [
+      {
+        id: 'jormic',
+        role: 'IT Technician (Contractor)',
+        company: 'Jormic IT',
+        location: 'Southfield, MI',
+        dates: '2026 – Present',
+        highlightTag: 'Current Role',
+        tags: ['it', 'ops'],
+        summary: 'Delivering Tier 1/Tier 2 technical support, workstation deployments, and diagnostic documentation across client environments.',
+        bullets: [
+          { text: 'Provide Tier 1/Tier 2 technical support for end-users across hardware, Windows 10/11 OS, Microsoft 365, and network connectivity issues, resolving incidents within SLA targets.', tags: ['it'] },
+          { text: 'Perform workstation imaging, hardware upgrades, peripheral installations, and desk-side deployments for business clients while maintaining accurate asset inventory logs.', tags: ['it', 'ops'] },
+          { text: 'Troubleshoot printer, VPN, and email client configuration errors, escalating complex infrastructure tickets with detailed diagnostic documentation.', tags: ['it'] },
+          { text: 'Deliver clear, jargon-free technical guidance to non-technical users, improving first-contact resolution and end-user productivity.', tags: ['it', 'account'] }
+        ],
+        tools: ['Windows 10/11', 'Microsoft 365', 'TCP/IP · DNS · DHCP · Wi-Fi', 'VPN & Email', 'Asset Inventory']
+      },
+      {
+        id: 'allstate',
+        role: 'Licensed Sales Professional',
+        company: 'Allstate',
+        location: 'Garland, TX',
+        dates: '2025 – 2026',
+        highlightTag: '65%+ Bundling',
+        tags: ['account', 'ops', 'it'],
+        summary: 'Managed high-volume Salesforce and eAgent CRM pipelines, driving multi-line retention and strict documentation compliance.',
+        bullets: [
+          { text: 'Maintained a 65%+ multi-line bundling ratio by managing daily customer pipelines, scheduling follow-ups, and tracking key metrics within Salesforce and eAgent CRMs.', tags: ['account', 'ops'] },
+          { text: 'Enhanced client portfolio retention by delivering tailored account reviews and resolving complex coverage and system-level inquiries accurately.', tags: ['account', 'it'] },
+          { text: 'Maintained 99%+ compliance accuracy across regulated client documentation and service queue workflows.', tags: ['ops'] }
+        ],
+        tools: ['Salesforce CRM', 'eAgent CRM', 'Pipeline SLAs', 'Compliance Auditing']
+      },
+      {
+        id: 'statefarm',
+        role: 'Account Manager',
+        company: 'State Farm',
+        location: 'Detroit, MI',
+        dates: '2022 – 2025',
+        highlightTag: '150% Revenue Growth',
+        tags: ['account', 'ops'],
+        summary: 'Expanded multi-line portfolio revenue by 150% and retention by 75% while upholding 95%+ first-pass compliance approval.',
+        bullets: [
+          { text: 'Expanded portfolio revenue by 150% and client retention by 75% by managing multi-line insurance accounts, conducting risk assessments, and delivering responsive multi-channel support.', tags: ['account'] },
+          { text: 'Streamlined digital documentation tracking and compliance reporting, maintaining a 95%+ first-pass approval rate on all policy records and claims.', tags: ['ops', 'it'] }
+        ],
+        tools: ['Risk Assessment', 'Multi-Channel Support', 'Compliance Reporting', 'Account Reviews']
+      },
+      {
+        id: 'ptodd',
+        role: 'Product & Operations Coordinator',
+        company: 'P. Todd Inc',
+        location: 'Walled Lake, MI',
+        dates: '2016 – 2021',
+        highlightTag: '-50% Processing Time',
+        tags: ['ops', 'it'],
+        summary: 'Automated inventory tracking and standardized SKU classification to cut bottlenecks in half and grow GMV by 22%.',
+        bullets: [
+          { text: 'Decreased manual processing time by 50% and boosted throughput by 35% by implementing automated inventory health tracking tools and standardized SKU classification.', tags: ['ops', 'it'] },
+          { text: 'Coordinated cross-functional listing timelines and vendor communications, contributing to a 22% overall growth in gross merchandise value (GMV).', tags: ['ops'] },
+          { text: 'Reduced procedural errors by 30% through structured digital workflows and deliverable tracking.', tags: ['ops', 'it'] }
+        ],
+        tools: ['Inventory Automation', 'SKU Standardization', 'Asana', 'Vendor Coordination']
+      },
+      {
+        id: 'cvs',
+        role: 'Pharmacy Technician',
+        company: 'CVS Pharmacy',
+        location: 'Detroit, MI',
+        dates: '2014 – 2017',
+        highlightTag: '99%+ Accuracy',
+        tags: ['ops', 'it'],
+        summary: 'Executed regulated prescription and insurance verification systems under healthcare SOPs with zero audit issues.',
+        bullets: [
+          { text: 'Operated point-of-sale, prescription processing, and insurance verification software systems with 99%+ accuracy under strict healthcare SOPs.', tags: ['it', 'ops'] },
+          { text: 'Streamlined inventory auditing and medication dispensing workflows, reducing fulfillment delays by 25% through proactive stock auditing and supplier coordination.', tags: ['ops'] },
+          { text: 'Resolved 30+ daily technical billing, insurance, and patient inquiries during high-volume peak hours with high satisfaction.', tags: ['it', 'account'] }
+        ],
+        tools: ['Healthcare SOPs', 'POS & Rx Systems', 'HIPAA Compliance', 'Stock Auditing']
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        id: 'sku-automation',
+        category: 'Operations & Process Optimization',
+        title: 'Automated Inventory & SKU Classification',
+        org: 'P. Todd Inc · 2016–2021',
+        metricBadge: '-50% Manual Time',
+        tags: ['ops', 'it'],
+        teaser: 'Replaced manual listing spreadsheets with automated inventory health tracking and standardized SKU data rules.',
+        challenge: 'Manual inventory tracking and inconsistent SKU classification created operational bottlenecks, procedural errors, and slowed cross-functional listing timelines.',
+        approach: 'Designed automated inventory health tracking dashboards, standardized SKU classification schemas, and coordinated vendor communication schedules to keep listings accurate and on time.',
+        outcomes: ['50% reduction in manual processing time', '35% boost in inventory throughput', '22% growth in gross merchandise value (GMV)', '30% reduction in procedural errors'],
+        tools: ['Inventory Tracking Dashboards', 'SKU Standardization', 'Asana', 'Vendor Management']
+      },
+      {
+        id: 'service-desk',
+        category: 'IT Support & Deployment',
+        title: 'Multi-Channel Service Desk & Workstation Rollouts',
+        org: 'Jormic IT · 2026–Present',
+        metricBadge: '98%+ Satisfaction',
+        tags: ['it', 'ops'],
+        teaser: 'Executing Tier 1/2 troubleshooting, Windows 10/11 workstation imaging, and SLA-aligned ticket escalations.',
+        challenge: 'Business clients required fast, accurate resolution of hardware, Windows OS, Microsoft 365, VPN, and network issues without disrupting daily staff productivity.',
+        approach: 'Delivered structured Tier 1/2 diagnostics, standardized workstation imaging and desk-side deployments with asset inventory logs, and wrote clear escalation documentation for infrastructure tickets.',
+        outcomes: ['SLA-compliant Tier 1/2 ticket resolution', 'Accurate workstation & peripheral asset logs', 'Jargon-free guidance boosting first-contact resolution', '98%+ client/end-user satisfaction benchmark'],
+        tools: ['Windows 10/11', 'Microsoft 365', 'TCP/IP · DNS · DHCP · Wi-Fi', 'VPN & Remote Desktop']
+      },
+      {
+        id: 'compliance-rigor',
+        category: 'Compliance & Quality Assurance',
+        title: 'Zero-Deficiency Regulated Workflow Accuracy',
+        org: 'State Farm & CVS Pharmacy',
+        metricBadge: '99%+ Accuracy',
+        tags: ['ops', 'account'],
+        teaser: 'Sustained audit-ready documentation across high-volume insurance policy records and healthcare SOP environments.',
+        challenge: 'Both retail pharmacy operations and multi-line insurance portfolios impose strict regulatory rules where documentation mistakes trigger audit findings, claim rejections, or fulfillment delays.',
+        approach: 'Built disciplined tracking checklists, proactive stock auditing, supplier coordination, and first-pass quality reviews before submission — paired with clear stakeholder follow-ups.',
+        outcomes: ['99%+ documentation & processing accuracy (zero audit deficiencies)', '95%+ first-pass compliance approval rate at State Farm', '25% fewer pharmacy fulfillment delays at CVS', '150% revenue expansion & 75% retention growth at State Farm'],
+        tools: ['Healthcare SOPs', 'HIPAA Compliance', 'Policy Auditing', 'CRM Tracking']
+      },
+      {
+        id: 'plant-pals',
+        category: 'Google PM Certificate Portfolio',
+        title: 'Project Plant Pals — Operations & Training Plan',
+        org: 'Project Management Artifact · Drive',
+        metricBadge: '$62,000 Budget',
+        tags: ['ops', 'it', 'account'],
+        isCapstone: true,
+        teaser: 'Complete PM execution kit from Ashley\'s Google Drive: Statement of Work, $62K budget, 15-week WBS/Gantt plan, and Phase 1 RACI matrix.',
+        challenge: 'Launch delivery logistics, install inventory and fulfillment tracking software and warehouse equipment, and train staff under a fixed 15-week schedule and $62,000 budget.',
+        approach: 'Structured the engagement into three milestone phases with an explicit 80-hour / 10-business-day SoW, itemized labor/materials/reserve budget, WBS task owners, and a RACI matrix for sales & marketing alignment.',
+        outcomes: ['Defined $62,000 budget with $3,600 reserve buffer', 'Mapped 9 WBS deliverables across 6 functional owners', 'Scoped software setup & warehouse installation SoW', 'Aligned stakeholders via Phase 1 RACI matrix'],
+        tools: ['Statement of Work (SoW)', 'WBS & Gantt Chart', 'Budget Tracking', 'RACI Matrix'],
+        capstoneTabs: {
+          budget: [
+            { milestone: 'Milestone 1: Delivery & Logistics Plan', detail: 'Delivery trucks (2 × $15,000), packaging (1,500 × $2), drivers (160 hrs × $15)', amount: '$35,400' },
+            { milestone: 'Milestone 2: Supply Chain Software & Equipment', detail: 'Vendor sourcing, setup, installation & deployment', amount: '$15,000' },
+            { milestone: 'Milestone 3: Employee Training Program', detail: 'Session dev (HR Specialist), training & monitoring (Training Manager)', amount: '$8,000' },
+            { milestone: 'Reserve Buffer', detail: 'Contingency allocation for schedule/vendor variance', amount: '$3,600' }
+          ],
+          wbs: [
+            { id: '1.1', task: 'Source packaging materials', owner: 'Fulfillment Director', duration: '10–20 days' },
+            { id: '1.2', task: 'Hire delivery drivers', owner: 'HR Specialist', duration: '10 days' },
+            { id: '1.3', task: 'Calculate delivery fees', owner: 'Financial Analyst', duration: '2–10 days' },
+            { id: '2.1', task: 'Supervise vendor setup of inventory & fulfillment software', owner: 'Inventory Manager', duration: '3–5 days' },
+            { id: '2.2', task: 'Supervise vendor installation of fulfillment equipment', owner: 'Fulfillment Director', duration: '2–5 days' },
+            { id: '2.3', task: 'Establish internal safety protocols for equipment', owner: 'QA Tester', duration: '2–10 days' },
+            { id: '3.1', task: 'Develop training sessions', owner: 'HR Specialist', duration: '2–10 days' },
+            { id: '3.2', task: 'Train employees on software & equipment', owner: 'Training Manager', duration: '5–10 days' },
+            { id: '3.3', task: 'Monitor progress & improve training processes', owner: 'Training Manager', duration: '10–14 days' }
+          ],
+          raci: [
+            { deliverable: 'Create marketing plan for new service', R: 'Marketing Coord.', A: 'Marketing Mgr.', C: 'Dir. Product, Copywriter, Head of Sales', I: 'Sales Mgr.' },
+            { deliverable: 'Write promotional copy', R: 'Copywriter', A: 'Marketing Mgr.', C: 'Marketing Coord.', I: 'Dir. Product, Sales' },
+            { deliverable: 'Design marketing assets', R: 'Marketing Coord.', A: 'Marketing Mgr.', C: 'Copywriter', I: 'Dir. Product, Sales' },
+            { deliverable: 'Create customer outreach & onboarding plan', R: 'Sales Manager', A: 'Head of Sales', C: 'Dir. Product, Marketing Mgr.', I: 'Coord., Copywriter' }
+          ]
+        }
+      }
+    ];
+
+    const SKILL_GROUPS = [
+      {
+        id: 'it-skills',
+        title: 'IT Support & Hardware',
+        icon: 'cpu',
+        tags: ['it'],
+        description: 'Day-to-day technical troubleshooting, endpoint deployment, and network diagnostics.',
+        skills: [
+          'Workstation Deployment & Imaging',
+          'Hardware / Software Troubleshooting',
+          'Windows 10 / 11',
+          'Basic Networking (TCP/IP, DNS, DHCP, Wi-Fi)',
+          'Peripheral & Printer Setup',
+          'Remote Desktop Support',
+          'VPN & Email Client Config',
+          'Asset & Inventory Tracking'
+        ]
+      },
+      {
+        id: 'platform-skills',
+        title: 'Ticketing, CRM & Platforms',
+        icon: 'layout-dashboard',
+        tags: ['it', 'account', 'ops'],
+        description: 'Enterprise queue management, CRM pipelines, and cloud productivity ecosystems.',
+        skills: [
+          'IT Service Desk Ticketing Queues',
+          'Salesforce CRM',
+          'eAgent CRM',
+          'Microsoft 365 Admin & Support',
+          'Excel, Word, PowerPoint, Outlook, Teams',
+          'Google Workspace',
+          'Zoom & Chorus Notetaker',
+          'PERC LMS & ECRM'
+        ]
+      },
+      {
+        id: 'pm-skills',
+        title: 'Project & Operations Management',
+        icon: 'workflow',
+        tags: ['ops', 'account'],
+        description: 'Structured delivery frameworks, compliance rigor, and cross-functional coordination.',
+        skills: [
+          'Agile / Scrum & Waterfall',
+          'Asana, Trello, Jira, Smartsheet',
+          'RACI Matrix & Stakeholder Mgmt',
+          'WBS, Gantt Charts & SoW',
+          'SOP Documentation',
+          'Root Cause Analysis',
+          'Quality Assurance (QA)',
+          'Audit & Regulatory Compliance'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let activeLens = 'all';
+    let chartMode = 'lens';
+    let expandedRoles = new Set(['jormic', 'ptodd']); // Open current role + biggest ops win by default
+    let impactChartInstance = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Please copy: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getCSSVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // =========================================================================
+    // THEME
+    // =========================================================================
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('aw_portfolio_theme'); } catch (e) {}
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('aw_portfolio_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        renderChart();
+      });
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderLensSwitcher() {
+      const container = document.getElementById('lensSwitcher');
+      container.innerHTML = Object.values(LENSES).map(lens => {
+        const active = lens.id === activeLens;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" data-lens="${lens.id}"
+            class="lens-btn px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all ${
+              active
+                ? 'bg-accent text-white dark:text-canvas shadow-sm'
+                : 'text-muted hover:text-ink hover:bg-subtle'
+            }">
+            ${lens.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.lens-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLens = btn.dataset.lens;
+          applyLens();
+        });
+      });
+    }
+
+    function applyLens() {
+      const lens = LENSES[activeLens];
+      document.getElementById('heroHeadline').innerHTML = lens.headline;
+      document.getElementById('heroSummary').textContent = lens.summary;
+      document.getElementById('navLensBadge').textContent = lens.badge;
+      document.getElementById('snapshotFocus').textContent = lens.snapshot;
+      document.getElementById('impactCaption').textContent = lens.caption;
+      document.getElementById('printLensSubtitle').textContent = `Portfolio Lens: ${lens.label}`;
+      renderLensSwitcher();
+      renderMetrics();
+      renderChart();
+      renderTimeline();
+      renderCaseStudies();
+      renderSkills();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderMetrics() {
+      const grid = document.getElementById('metricsGrid');
+      const filtered = activeLens === 'all'
+        ? METRICS.slice(0, 8)
+        : METRICS.filter(m => m.tags.includes(activeLens)).slice(0, 8);
+
+      grid.innerHTML = filtered.map(m => `
+        <div class="rounded-2xl bg-surface border border-line p-5 lens-card print-break-avoid flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="font-serif text-4xl sm:text-[42px] leading-none text-accent tracking-tight">${m.value}</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-subtle text-muted border border-line">${m.source}</span>
+            </div>
+            <h3 class="text-sm font-semibold text-ink">${m.label}</h3>
+          </div>
+          <p class="text-xs text-muted mt-1.5">${m.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById('impactChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const datasetSource = chartMode === 'all'
+        ? METRICS.filter(m => m.id !== 'inq')
+        : METRICS.filter(m => m.id !== 'inq' && (activeLens === 'all' || m.tags.includes(activeLens))).slice(0, 8);
+
+      const labels = datasetSource.map(m => m.label);
+      const values = datasetSource.map(m => m.numeric);
+
+      const accent = getCSSVar('--color-accent') || '#124E42';
+      const brass = getCSSVar('--color-brass') || '#9A7234';
+      const textMuted = getCSSVar('--text-muted') || '#525B59';
+      const borderLine = getCSSVar('--border-line') || '#E2E0D9';
+
+      const bgColors = datasetSource.map(m => (m.numeric >= 95 ? accent : m.numeric >= 50 ? accent + 'CC' : brass));
+
+      if (impactChartInstance) {
+        impactChartInstance.destroy();
+      }
+
+      impactChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Verified Outcome (%)',
+            data: values,
+            backgroundColor: bgColors,
+            borderRadius: 6,
+            maxBarThickness: 28
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const item = datasetSource[ctx.dataIndex];
+                  return ` ${item.value} — ${item.source} (${item.detail})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 160,
+              grid: { color: borderLine },
+              ticks: {
+                color: textMuted,
+                font: { family: 'JetBrains Mono', size: 11 },
+                callback: v => v + '%'
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: textMuted,
+                font: { family: 'Inter', size: 12, weight: '500' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = EXPERIENCE.map(role => {
+        const isRelevant = activeLens === 'all' || role.tags.includes(activeLens);
+        const isOpen = expandedRoles.has(role.id);
+        return `
+          <article class="rounded-2xl bg-surface border ${isRelevant ? 'border-line' : 'border-line/70 dimmed-item'} overflow-hidden transition-all print-break-avoid">
+            <button type="button" data-role-toggle="${role.id}" aria-expanded="${isOpen}"
+              class="w-full text-left px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-subtle/40 transition-colors">
+              <div class="flex items-start gap-4">
+                <div class="mt-1 w-2.5 h-2.5 rounded-full shrink-0 ${isRelevant ? 'bg-accent' : 'bg-line'}"></div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-semibold text-base sm:text-lg text-ink">${role.role}</h3>
+                    <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wide ${
+                      isRelevant ? 'bg-accentSoft text-accent' : 'bg-subtle text-muted'
+                    }">${role.highlightTag}</span>
+                  </div>
+                  <p class="text-sm text-muted mt-0.5">
+                    <span class="font-medium text-ink/85">${role.company}</span> &nbsp;·&nbsp; ${role.location}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4 pl-6 sm:pl-0 shrink-0">
+                <span class="font-mono text-xs text-muted">${role.dates}</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-muted transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+              </div>
+            </button>
+
+            <div class="accordion-body ${isOpen ? 'open' : ''}">
+              <div class="accordion-inner">
+                <div class="px-6 pb-6 pt-1 pl-12 border-t border-line/60">
+                  <p class="text-sm text-muted italic mt-3 mb-3">${role.summary}</p>
+                  <ul class="space-y-2.5 mb-4">
+                    ${role.bullets.map(b => {
+                      const bMatch = activeLens === 'all' || b.tags.includes(activeLens);
+                      return `
+                        <li class="flex items-start gap-2.5 text-sm leading-relaxed ${bMatch ? 'text-ink' : 'text-muted'}">
+                          <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${bMatch ? 'bg-accent' : 'bg-line'}"></span>
+                          <span>${b.text}</span>
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${role.tools.map(t => `
+                      <span class="px-2.5 py-1 rounded-lg bg-subtle border border-line text-[11px] font-mono text-muted">${t}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-role-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.roleToggle;
+          if (expandedRoles.has(id)) {
+            expandedRoles.delete(id);
+          } else {
+            expandedRoles.add(id);
+          }
+          renderTimeline();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    function renderCaseStudies() {
+      const grid = document.getElementById('casesGrid');
+      const sorted = [...CASE_STUDIES].sort((a, b) => {
+        const aRel = activeLens === 'all' || a.tags.includes(activeLens) ? 0 : 1;
+        const bRel = activeLens === 'all' || b.tags.includes(activeLens) ? 0 : 1;
+        return aRel - bRel;
+      });
+
+      grid.innerHTML = sorted.map(cs => {
+        const isRel = activeLens === 'all' || cs.tags.includes(activeLens);
+        return `
+          <article class="rounded-2xl bg-surface border border-line p-6 sm:p-7 flex flex-col justify-between lens-card ${isRel ? '' : 'dimmed-item'} print-break-avoid">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted">${cs.category}</span>
+                <span class="shrink-0 px-2.5 py-1 rounded-full ${cs.isCapstone ? 'bg-brass/15 text-brass' : 'bg-accentSoft text-accent'} font-mono text-[11px] font-semibold">
+                  ${cs.metricBadge}
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-[26px] leading-tight text-ink mb-1.5">${cs.title}</h3>
+              <p class="font-mono text-xs text-muted mb-3">${cs.org}</p>
+              <p class="text-sm text-muted leading-relaxed mb-5">${cs.teaser}</p>
+            </div>
+
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${cs.tools.slice(0, 2).map(t => `<span class="text-[11px] font-mono text-muted bg-subtle px-2 py-0.5 rounded">${t}</span>`).join('')}
+              </div>
+              <button type="button" data-open-case="${cs.id}"
+                class="no-print shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline underline-offset-4">
+                <span>${cs.isCapstone ? 'Inspect Artifacts' : 'View Breakdown'}</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-case]').forEach(btn => {
+        btn.addEventListener('click', () => openCaseStudyModal(btn.dataset.openCase));
+      });
+    }
+
+    function openCaseStudyModal(caseId) {
+      const cs = CASE_STUDIES.find(c => c.id === caseId);
+      if (!cs) return;
+      document.getElementById('modalCategory').textContent = `${cs.category} · ${cs.org}`;
+      document.getElementById('modalTitle').textContent = cs.title;
+
+      const body = document.getElementById('modalBody');
+      let capstoneHTML = '';
+      if (cs.isCapstone && cs.capstoneTabs) {
+        capstoneHTML = `
+          <div class="pt-4 border-t border-line">
+            <div class="flex flex-wrap gap-2 mb-4" id="capstoneTabs">
+              <button type="button" data-ctab="budget" class="ctab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white dark:text-canvas">Budget ($62,000)</button>
+              <button type="button" data-ctab="wbs" class="ctab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink">WBS Schedule (9 Tasks)</button>
+              <button type="button" data-ctab="raci" class="ctab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink">Phase 1 RACI</button>
+            </div>
+            <div id="capstoneTabContent"></div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-subtle p-4 border border-line">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Challenge</p>
+            <p class="text-ink">${cs.challenge}</p>
+          </div>
+          <div class="rounded-xl bg-subtle p-4 border border-line">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Execution &amp; Approach</p>
+            <p class="text-ink">${cs.approach}</p>
+          </div>
+        </div>
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-accent font-semibold mb-2">Verified Outcomes</p>
+          <ul class="grid sm:grid-cols-2 gap-2">
+            ${cs.outcomes.map(o => `
+              <li class="flex items-start gap-2 rounded-lg border border-line bg-surface p-3 text-xs font-medium text-ink">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                <span>${o}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        ${capstoneHTML}
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Tools &amp; Methods</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${cs.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-subtle border border-line font-mono text-xs text-muted">${t}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      if (cs.isCapstone && cs.capstoneTabs) {
+        renderCapstoneTab(cs, 'budget');
+        body.querySelectorAll('.ctab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            body.querySelectorAll('.ctab-btn').forEach(b => {
+              b.className = 'ctab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink';
+            });
+            btn.className = 'ctab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white dark:text-canvas';
+            renderCapstoneTab(cs, btn.dataset.ctab);
+          });
+        });
+      }
+
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCapstoneTab(cs, tab) {
+      const target = document.getElementById('capstoneTabContent');
+      if (!target) return;
+      if (tab === 'budget') {
+        target.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-line">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-subtle text-muted font-mono uppercase">
+                <tr><th class="p-3">Budget Category</th><th class="p-3">Scope / Basis</th><th class="p-3 text-right">Allocation</th></tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                ${cs.capstoneTabs.budget.map(row => `
+                  <tr><td class="p-3 font-medium text-ink">${row.milestone}</td><td class="p-3 text-muted">${row.detail}</td><td class="p-3 text-right font-mono font-semibold text-accent">${row.amount}</td></tr>
+                `).join('')}
+                <tr class="bg-subtle/60 font-semibold"><td class="p-3" colspan="2">Total Target Budget</td><td class="p-3 text-right font-mono text-ink">$62,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'wbs') {
+        target.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-line">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-subtle text-muted font-mono uppercase">
+                <tr><th class="p-3">ID</th><th class="p-3">Deliverable</th><th class="p-3">Owner</th><th class="p-3 text-right">Est. Duration</th></tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                ${cs.capstoneTabs.wbs.map(row => `
+                  <tr><td class="p-3 font-mono text-muted">${row.id}</td><td class="p-3 font-medium text-ink">${row.task}</td><td class="p-3 text-muted">${row.owner}</td><td class="p-3 text-right font-mono">${row.duration}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'raci') {
+        target.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-line">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-subtle text-muted font-mono uppercase">
+                <tr><th class="p-3">Deliverable</th><th class="p-3">R (Responsible)</th><th class="p-3">A (Accountable)</th><th class="p-3">C (Consulted)</th><th class="p-3">I (Informed)</th></tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                ${cs.capstoneTabs.raci.map(row => `
+                  <tr><td class="p-3 font-medium text-ink">${row.deliverable}</td><td class="p-3 text-accent font-medium">${row.R}</td><td class="p-3 font-semibold">${row.A}</td><td class="p-3 text-muted">${row.C}</td><td class="p-3 text-muted">${row.I}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function closeCaseStudyModal() {
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skillsGrid');
+      grid.innerHTML = SKILL_GROUPS.map(group => {
+        const isRel = activeLens === 'all' || group.tags.includes(activeLens);
+        return `
+          <div class="rounded-2xl bg-surface border border-line p-6 lens-card ${isRel ? '' : 'dimmed-item'} print-break-avoid">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-9 h-9 rounded-xl ${isRel ? 'bg-accentSoft text-accent' : 'bg-subtle text-muted'} flex items-center justify-center">
+                <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-semibold text-base text-ink">${group.title}</h3>
+            </div>
+            <p class="text-xs text-muted mb-4 leading-relaxed">${group.description}</p>
+            <div class="flex flex-wrap gap-2">
+              ${group.skills.map(skill => `
+                <span class="px-2.5 py-1.5 rounded-lg text-xs font-medium border ${
+                  isRel
+                    ? 'bg-canvas border-line text-ink'
+                    : 'bg-subtle/60 border-line/60 text-muted'
+                }">${skill}</span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // MODALS & CONTROLS
+    // =========================================================================
+    function openContactModal() {
+      document.getElementById('inquiryTrack').value = activeLens === 'it' ? 'IT Support & Technical' : activeLens === 'ops' ? 'Project & Operations' : activeLens === 'account' ? 'Account Management' : 'General Opportunity';
+      document.getElementById('contactFormFeedback').classList.add('hidden');
+      const modal = document.getElementById('contactModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function initEvents() {
+      // Copy email triggers
+      ['copyEmailHeroBtn', 'copyEmailFooterBtn', 'modalCopyEmailBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => copyText('ashleywoodside@outlook.com', 'Email copied: ashleywoodside@outlook.com'));
+      });
+
+      // Print resume triggers
+      ['printBtn', 'heroPrintBtn', 'mobilePrintBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => window.print());
+      });
+
+      // Contact modal triggers
+      ['contactBtn', 'footerContactBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openContactModal);
+      });
+      document.getElementById('closeContactModal').addEventListener('click', closeContactModal);
+      document.getElementById('contactModal').addEventListener('click', (e) => {
+        if (e.target.id === 'contactModal') closeContactModal();
+      });
+
+      // Case study modal close
+      document.getElementById('closeCaseModal').addEventListener('click', closeCaseStudyModal);
+      document.getElementById('closeCaseModalFooter').addEventListener('click', closeCaseStudyModal);
+      document.getElementById('caseStudyModal').addEventListener('click', (e) => {
+        if (e.target.id === 'caseStudyModal') closeCaseStudyModal();
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCaseStudyModal();
+          closeContactModal();
+        }
+      });
+
+      // Chart mode switcher
+      document.querySelectorAll('.chart-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chartMode = btn.dataset.chart;
+          document.querySelectorAll('.chart-mode-btn').forEach(b => {
+            b.className = 'chart-mode-btn px-3 py-1.5 rounded-lg font-medium text-muted hover:text-ink';
+          });
+          btn.className = 'chart-mode-btn px-3 py-1.5 rounded-lg font-medium bg-surface text-ink shadow-sm';
+          renderChart();
+        });
+      });
+
+      // Expand / Collapse all roles
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        EXPERIENCE.forEach(r => expandedRoles.add(r.id));
+        renderTimeline();
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        expandedRoles.clear();
+        renderTimeline();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Contact form submit -> prepares & copies formatted message
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const company = document.getElementById('senderCompany').value.trim();
+        const track = document.getElementById('inquiryTrack').value;
+        const msg = document.getElementById('senderMessage').value.trim();
+        const formatted = `To: ashleywoodside@outlook.com\nSubject: ${track} Opportunity${company ? ' — ' + company : ''}\n\nHi Ashley,\n\n${msg}\n\nBest regards,\n${name}${company ? '\n' + company : ''}`;
+        copyText(formatted, 'Outreach draft copied to clipboard');
+        const fb = document.getElementById('contactFormFeedback');
+        fb.textContent = 'Ready to send! Your formatted outreach draft has been copied to the clipboard for ashleywoodside@outlook.com.';
+        fb.classList.remove('hidden');
+      });
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initEvents();
+      applyLens();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>f
+  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -211,11 +211,11 @@
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         </button>
-        <button id="printBtn" type="button"
+        <a id="printBtn" href="Ashley_Woodside_Resume.pdf" target="_blank" rel="noopener"
           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
           <span>Resume Brief</span>
-        </button>
+        </a>
         <button id="contactBtn" type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent text-white dark:text-canvas hover:opacity-90 text-xs font-semibold transition-opacity shadow-sm">
           <i data-lucide="mail" class="w-3.5 h-3.5"></i>
@@ -235,10 +235,10 @@
       <a href="#cases" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Case Studies</a>
       <a href="#skills" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Capabilities & Skills</a>
       <a href="#credentials" class="block py-1.5 text-muted hover:text-ink mobile-nav-link">Education & Licenses</a>
-      <button id="mobilePrintBtn" type="button" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-line bg-subtle text-xs font-medium">
-        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-        Print / Save Resume Summary
-      </button>
+      <a id="mobilePrintBtn" href="Ashley_Woodside_Resume.pdf" target="_blank" rel="noopener" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-line bg-subtle text-xs font-medium text-ink">
+        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+        Open Resume Brief (PDF)
+      </a>
     </div>
   </header>
 
@@ -278,11 +278,11 @@
                 <i data-lucide="phone" class="w-4 h-4 text-accent"></i>
                 <span>248-202-3028</span>
               </a>
-              <button id="heroPrintBtn" type="button"
+              <a id="heroPrintBtn" href="Ashley_Woodside_Resume.pdf" target="_blank" rel="noopener"
                 class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-accent/50 text-sm font-medium text-ink transition-colors">
-                <i data-lucide="download" class="w-4 h-4 text-brass"></i>
-                <span>Print Brief</span>
-              </button>
+                <i data-lucide="file-text" class="w-4 h-4 text-brass"></i>
+                <span>Resume Brief</span>
+              </a>
             </div>
 
             <!-- Interactive Hiring Manager Lens Switcher -->
@@ -321,7 +321,7 @@
                 </div>
                 <div class="flex items-start justify-between gap-3">
                   <dt class="text-muted shrink-0">Certificates</dt>
-                  <dd class="font-medium text-right">Google Project Management · Cisco</dd>
+                  <dd class="font-medium text-right">Google Project Management · CISCO IT Help Desk Certification</dd>
                 </div>
                 <div class="flex items-start justify-between gap-3">
                   <dt class="text-muted shrink-0">Licenses</dt>
@@ -469,8 +469,8 @@
             <i data-lucide="network" class="w-5 h-5"></i>
           </div>
           <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Technical Foundation</p>
-          <h3 class="font-semibold text-base text-ink mb-1">Cisco</h3>
-          <p class="text-sm text-muted">Networking &amp; IT fundamentals credential listed on current technical resume</p>
+          <h3 class="font-semibold text-base text-ink mb-1">CISCO IT Help Desk Certification</h3>
+          <p class="text-sm text-muted">IT Help Desk, networking &amp; troubleshooting certification</p>
         </div>
 
         <div class="rounded-2xl bg-surface border border-line p-6 lens-card print-break-avoid">
@@ -1384,12 +1384,7 @@
         if (el) el.addEventListener('click', () => copyText('ashleywoodside@outlook.com', 'Email copied: ashleywoodside@outlook.com'));
       });
 
-      // Print resume triggers
-      ['printBtn', 'heroPrintBtn', 'mobilePrintBtn'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('click', () => window.print(<a href="Ashley_Woodside_Resume.pdf" target="_blank" rel="noopener">Resume Brief</a>
-));
-      });
+      // Resume Brief buttons now link directly to Ashley_Woodside_Resume.pdf
 
       // Contact modal triggers
       ['contactBtn', 'footerContactBtn'].forEach(id => {
